@@ -101,32 +101,50 @@ input,select,summary,a{scroll-margin-block:24px 105px}
 #form-error a{display:block}
 #result.invalid #quick{display:none}
 #result{scroll-margin-top:8px}
+button{font:inherit;cursor:pointer;border:none}
+.jump{width:100%;font-weight:700}
+.intro{margin:8px 0}
+#f .row{scroll-margin-top:12px}
+#result:not([open]){display:none}
+#result{color:#fff;background:#262521;padding:0;border:0;border-radius:20px;position:fixed;inset:0;margin:auto;width:min(455px,calc(100% - 24px));max-width:none;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 64px #0005}
+#result::backdrop{background:rgba(17,17,14,.62)}
+html.modal,html.modal body{overflow:hidden}
+#result .inside{padding:21px}
+#target-label:focus{outline:none}#result .label{font-size:20px;line-height:1.3}
+#result .big b{font-size:36px}
+#result .macros{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:6px}
+#result .mac{align-items:flex-start;flex-direction:column-reverse;gap:2px}
+#result .mac span{font-size:13px;color:#deddd6}
+#result .mac b{font-size:19px}
+#result .muted{color:#d9d7d0;font-size:13px;line-height:1.45;margin:10px 0 0}
+#quick h2{margin:2px 0 6px;font-size:18px}
+#quick p{font-size:14px}
+#quick .btn{font-size:16px;padding:14px 8px}
+#quick .hint{font-size:13px;line-height:1.45;color:#e3e1da;text-align:center;margin:10px 0}
+#quick .hint b{user-select:all}
+#close{background:transparent;color:#e4e3de;display:block;margin:4px auto 0;font-weight:600;font-size:14px;min-height:44px;padding:8px 24px}
+#result summary,#result li::marker{color:#ffac80}
+#result summary{padding:12px 0}
+#result .detail,#result .how{font-size:14px;padding:8px 0;border:0}
+#result .how p,#result .detail p{color:#eeeae3}
+#result .pair input{color:#222;font-size:16px}
+#result .estimates div{border-color:#56554e}
+#result .estimates dd{white-space:nowrap}
+#result .estimates div[hidden]{display:none}
+#result .explain{margin-top:12px;border-top:1px solid #51514d}
+#result :focus-visible{outline-color:#ffac80}
+#result .why li{margin:12px 0}
+.dock a{width:33.333%}
+@media(max-width:365px){#result .inside{padding:16px}#result .mac span{font-size:12px}#result .mac b{font-size:17px}#quick .btn{font-size:14px}}
+
 </style></head><body>
 <div class="wrap" id="home"><noscript>Для расчёта нужен JavaScript. Открой страницу в Safari или Chrome. Для консультации напиши в Telegram @rshipilov.</noscript>
 <header class="top">
 <div class="topline"><a href="#f"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>К параметрам</a><p class="brand">NOVA<i></i></p></div>
 <p class="label">Онлайн-ведение</p>
 <h1>Калькулятор КБЖУ</h1>
-<p class="intro">Замени данные примера на свои и выбери цель. Внизу нажми «Показать результат».</p>
+<p class="intro">Введи свои данные и выбери цель.</p><p class="intro">В конце нажми «Показать результат».</p>
 </header>
-    <section class="slab" id="result" aria-live="polite">
-      <p class="label" id="target-label">Целевые калории</p>
-      <div class="big"><b id="kcal">…</b><span>ккал/день</span></div>
-      <div class="bar" aria-hidden="true"><i id="bp" style="background:var(--pro)"></i><i id="bf" style="background:var(--fat)"></i><i id="bc" style="background:var(--carb)"></i></div>
-      <div class="macros">
-        <div class="mac"><i style="background:var(--pro)"></i><b id="pg">…</b><span>Белки</span></div>
-        <div class="mac"><i style="background:var(--fat)"></i><b id="fg">…</b><span>Жиры</span></div>
-        <div class="mac"><i style="background:var(--carb)"></i><b id="cg">…</b><span>Углеводы</span></div>
-      </div>
-        <p id="answer-error" hidden></p><p class="sample" id="sample">Это пример. Введи свои данные ниже.</p>
-<div id="quick" hidden>
-<p>Хочешь понять, как питаться на эти калории? Разберём твой рацион на бесплатной консультации.</p>
-<label id="shareline"><input type="checkbox" id="share">Добавить КБЖУ в черновик заявки</label>
-<a class="btn lead" id="quick-lead" target="_blank" rel="noopener noreferrer">Бесплатная консультация</a>
-<p>Откроется чат с @rshipilov в Telegram. Проверь текст и нажми «Отправить».</p>
-<a class="more" href="#details">Как получился расчёт ↓</a>
-</div>
-</section>
     <form id="f" novalidate>
       <fieldset class="row">
         <legend class="row-title">Пол</legend>
@@ -139,15 +157,15 @@ input,select,summary,a{scroll-margin-block:24px 105px}
       <div class="row">
         <p class="row-title">Параметры</p>
         <div class="fields">
-          <label class="field" for="age"><span>Возраст</span><span class="input"><input id="age" type="text" inputmode="numeric" autocomplete="off" value="32"><em>лет</em></span></label>
-          <label class="field" for="h"><span>Рост</span><span class="input"><input id="h" type="text" inputmode="numeric" autocomplete="off" value="180"><em>см</em></span></label>
-          <label class="field f-w" for="w"><span>Вес сейчас</span><span class="input"><input id="w" type="text" inputmode="decimal" autocomplete="off" value="92"><em>кг</em></span></label>
+          <label class="field" for="age"><span>Возраст</span><span class="input"><input id="age" type="text" inputmode="numeric" autocomplete="off" placeholder="32"><em>лет</em></span></label>
+          <label class="field" for="h"><span>Рост</span><span class="input"><input id="h" type="text" inputmode="decimal" autocomplete="off" placeholder="180"><em>см</em></span></label>
+          <label class="field f-w" for="w"><span>Вес сейчас</span><span class="input"><input id="w" type="text" inputmode="decimal" autocomplete="off" placeholder="92"><em>кг</em></span></label>
         </div>
         <label class="field" for="body-fat">
           <span>Процент жира (необязательно)</span>
           <span class="input"><input id="body-fat" type="text" inputmode="decimal" autocomplete="off" placeholder="Например, 22,5" aria-describedby="fat-help fat-error"><em>%</em></span>
         </label>
-        <p class="sample" id="fat-help">Если знаешь процент жира, введи его для расчёта состава тела. На КБЖУ он не влияет.</p>
+        <p class="sample" id="fat-help">Если знаешь процент жира, введи его для расчёта состава тела.</p><p class="sample">На КБЖУ он не влияет.</p>
         <p id="fat-error" role="alert" hidden></p>
         <details class="fat-guide">
           <summary>Как примерно оценить процент жира?</summary>
@@ -157,11 +175,9 @@ input,select,summary,a{scroll-margin-block:24px 105px}
               <span></span><span></span><span></span><span></span>
             </div>
           </figure>
-          <p>Это условные иллюстрации. При одинаковом проценте жира люди могут выглядеть по-разному из-за мышечной массы и распределения жира. Если сомневаешься, оставь поле пустым.</p>
+          <p>Это условные иллюстрации. При одинаковом проценте жира люди могут выглядеть по-разному из-за мышечной массы и распределения жира.</p><p>Если сомневаешься, оставь поле пустым.</p>
         </details>
         <div id="composition" class="goal-note" aria-live="polite" hidden>
-          <p>Безжировая масса <b id="lean-kg"></b></p>
-          <p>Жировая масса <b id="fat-kg"></b></p>
           <label class="field">Как определили процент жира?
             <select id="fat-method">
               <option value="visual">По внешнему виду или не знаю</option>
@@ -170,17 +186,17 @@ input,select,summary,a{scroll-margin-block:24px 105px}
             </select>
           </label>
           <p id="method-note"></p>
-          <p>В безжировую массу входят мышцы, вода, кости и органы. Точность оценки зависит от измерения процента жира.</p>
+
         </div>
         <div class="goal-note" id="goalwrap" hidden>
-          <p><b id="bmiline">ИМТ от 30.</b> Если хочешь рассчитать белок по желаемому весу, укажи его ниже. Без него используем текущий вес.</p>
+          <p><b id="bmiline">ИМТ от 30.</b> Если хочешь рассчитать белок по желаемому весу, укажи его ниже.</p><p>Без него используем текущий вес.</p>
           <p id="goal-error" hidden></p><label class="field" for="goalw"><span>Желаемый вес</span><span class="input"><input id="goalw" type="text" inputmode="decimal" autocomplete="off" placeholder="например, 80"><em>кг</em></span></label>
         </div>
       </div>
 
-      <fieldset class="row">
+<fieldset class="row" id="activity">
         <legend class="row-title">Активность за обычную неделю</legend>
-        <p class="sample">Вспомни, сколько обычно ходишь, двигаешься на работе и тренируешься. Если есть шагомер, посмотри среднее за 7 дней.</p>
+<p class="sample">Учти ходьбу, работу и тренировки.</p><p class="sample">Если есть шагомер, посмотри среднее за 7 дней.</p>
         <div class="seg stack" id="pal">
           <label><input type="radio" name="pal" id="pal-1" value="1.4"><span>В основном сижу, мало хожу, силовых нет</span></label>
           <label><input type="radio" name="pal" id="pal-2" value="1.55" checked><span>В основном сижу, тренируюсь хотя бы раз в неделю</span></label>
@@ -207,16 +223,36 @@ input,select,summary,a{scroll-margin-block:24px 105px}
         </div>
       </fieldset>
 
-      <fieldset class="row">
+<fieldset class="row" id="goal">
         <legend class="row-title">Цель</legend>
         <div class="seg">
           <label><input type="radio" name="goal" id="goal-cut" value="cut" checked><span>Убрать жир</span></label>
           <label><input type="radio" name="goal" id="goal-keep" value="keep"><span>Держать вес</span></label>
         </div>
       </fieldset>
-      <p role="alert" id="form-error" hidden></p><a class="jump" href="#result">Показать результат ↑</a>
+<p role="alert" id="form-error" hidden></p><button class="jump" type="button" aria-haspopup="dialog" aria-controls="result">Показать результат ↓</button>
     </form>
-<section class="detail" id="details"><h2>Как получился результат</h2>
+<dialog class="slab" id="result" aria-labelledby="target-label"><div class="inside">
+      <p class="label" id="target-label" tabindex="-1" autofocus role="heading" aria-level="2">Целевые калории</p>
+      <div class="big"><b id="kcal">…</b><span>ккал/день</span></div>
+      <div class="bar" aria-hidden="true"><i id="bp" style="background:var(--pro)"></i><i id="bf" style="background:var(--fat)"></i><i id="bc" style="background:var(--carb)"></i></div>
+      <div class="macros">
+        <div class="mac"><i style="background:var(--pro)"></i><b id="pg">…</b><span>Белки</span></div>
+        <div class="mac"><i style="background:var(--fat)"></i><b id="fg">…</b><span>Жиры</span></div>
+        <div class="mac"><i style="background:var(--carb)"></i><b id="cg">…</b><span>Углеводы</span></div>
+      </div>
+<p class="muted">Это стартовая оценка на день.</p>
+<div id="quick"><h2>Бесплатная консультация</h2><p>Разберём твоё питание и обсудим, как прийти к цели.</p>
+<label id="shareline"><input type="checkbox" id="share">Добавить КБЖУ в черновик заявки</label>
+<a class="btn lead" id="quick-lead" target="_blank" rel="noopener noreferrer">Оставить заявку в Telegram</a>
+<p class="hint">Откроется чат с <b>@rshipilov</b>.<br>Проверь текст и нажми «Отправить».</p></div>
+<button type="button" id="close">Закрыть</button>
+<details class="explain"><summary>Как получился результат</summary><section class="detail" id="details">
+<div id="body-result" hidden>
+          <p>Безжировая масса <b id="lean-kg"></b></p>
+          <p>Жировая масса <b id="fat-kg"></b></p>
+          <p>В безжировую массу входят мышцы, вода, кости и органы.</p><p>Точность оценки зависит от измерения процента жира.</p>
+</div>
       <dl class="estimates" id="estimates" hidden>
         <div><dt>Поддержание веса</dt><dd><b id="maintenance"></b> ккал/день</dd></div>
         <div><dt>Расход в покое</dt><dd><b id="resting"></b> ккал/день</dd></div>
@@ -232,13 +268,13 @@ input,select,summary,a{scroll-margin-block:24px 105px}
           <label class="field">Минут за тренировку<input id="minutes" inputmode="numeric" value="60"></label>
         </div>
         <p id="distribution"></p>
-        <p>Ориентир для силовой тренировки с подходами по 8-15 повторений. Средняя калорийность за неделю сохраняется. КБЖУ выше даны в среднем за день.</p>
+        <p>Ориентир для силовой тренировки с подходами по 8-15 повторений.</p><p>Средняя калорийность за неделю сохраняется. КБЖУ выше даны в среднем за день.</p>
       </details>
     </section>
   <section class="how">
     <div class="side">
       <h2>Как проверить расчёт</h2>
-      <p>Поддержание показывает примерный расход за день с учётом активности. Расход в покое показывает, сколько энергии тело тратит в состоянии покоя.</p>
+<p>Поддержание учитывает активность за день.</p><p>Расход в покое показывает, сколько энергии тело тратит без нагрузки.</p>
     </div>
     <div>
       <ol class="steps">
@@ -256,51 +292,32 @@ input,select,summary,a{scroll-margin-block:24px 105px}
         <ol>
           <li>Если цель снизить вес, сравни замеры талии в одинаковых условиях.</li>
           <li>Проверь, все ли приёмы пищи записаны, включая напитки, перекусы, соусы и выходные.</li>
-          <li>Сравни средние шаги и тренировки за эти недели. Если и вес, и талия стоят при сопоставимой активности и полном учёте, обсуди корректировку с Романом.</li>
+<li>Сравни средние шаги и тренировки за эти недели.</li><li>Если вес и талия не меняются при том же уровне активности и полном учёте питания, обсуди корректировку с Романом.</li>
         </ol>
       </details>
     </div>
   </section>
-
-  <section class="cta" id="coach">
-    <div>
-      <p class="label">Следующий шаг</p>
-      <h2>Бесплатная консультация</h2>
-      <p>Расскажи, чего хочешь добиться и что пока не получается. Я разберу твою ситуацию и подскажу, с чего начать.</p>
-    </div>
-    <div class="act">
-      <a class="btn lead" id="coach-lead" target="_blank" rel="noopener noreferrer">Оставить заявку в Telegram</a>
-      <p class="handle" id="contact-hint">В чате с <b>@rshipilov</b> нажми «Отправить». Если чат не открылся, найди меня в Telegram и напиши «Хочу консультацию по КБЖУ».</p>
-      <p class="sample" id="coach-error" hidden></p><a class="btn" id="bot" href="https://t.me/mrgreeatbot?start=calc" target="_blank" rel="noopener">Сначала ответить боту</a>
-      <span class="handle" id="bot-hint">В боте нажми «Старт» и ответь на вопрос о питании.</span>
-    </div>
-  </section>
-
-  <p class="fine">Для взрослых. При беременности и грудном вскармливании этот расчёт не подходит. При заболеваниях или приёме лекарств рекомендуется сначала обратиться к врачу.</p>
+</details></div></dialog>
+  <p class="fine">Для взрослых. При беременности и грудном вскармливании этот расчёт не подходит.</p><p class="fine">При заболеваниях или приёме лекарств рекомендуется сначала обратиться к врачу.</p>
 </div>
 <nav class="dock" aria-label="Разделы калькулятора">
-<a href="#home" aria-current="location"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v11h-7v-7h-4v7H3z"/></svg>Главная</a>
 <a href="#f"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>Данные</a>
-<a href="#details"><svg viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Расчёт</a>
-<a href="#coach"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Разбор</a>
+<a href="#activity"><svg viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Активность</a>
+<a href="#goal"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg>Цель</a>
 </nav>
 <script>
 function markSection(){
  const links=document.querySelectorAll('.dock a');
  let active=links[0];
  for(const link of links){
-   link.removeAttribute('aria-current');
-   if(document.querySelector(link.hash).getBoundingClientRect().top<=65)active=link;
+  link.removeAttribute('aria-current');
+  if(document.querySelector(link.hash).getBoundingClientRect().top<=65)active=link;
  }
- if(scrollY+innerHeight>=document.documentElement.scrollHeight-2){
-   active=location.hash==='#details' && document.querySelector('#details').getBoundingClientRect().top>=-1?links[2]:links[3];
- }
+ if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)active=links[2];
  active.setAttribute('aria-current','location');
 }
 addEventListener('scroll',markSection,{passive:true});
-addEventListener('hashchange',markSection);
 </script>
-
 <script>
 (function(){
   const $=id=>document.getElementById(id);
@@ -328,51 +345,26 @@ addEventListener('hashchange',markSection);
   }
   const setVal=(name,v)=>{const el=document.querySelector('input[name="'+name+'"][value="'+v+'"]');if(el)el.checked=true};
   const DEF=400;
-  const exampleFields=new Set(['age','h','w']);
-  const cta=$('bot');
-  let showResult=false;
-  function refreshLead(){
-    const valid=$('form-error').hidden;
-    $('quick').hidden=!valid||!showResult;
-    $('coach-lead').hidden=!valid;
-    if(!valid||!showResult)$('share').checked=false;
-    let message='Роман, привет! Хочу записаться на бесплатную консультацию по питанию. Я из калькулятора КБЖУ.';
-    if(valid&&showResult&&$('share').checked){
-      message+='\nМой расчёт на день: '+$('kcal').textContent+' ккал, белки '+$('pg').textContent+' г, жиры '+$('fg').textContent+' г, углеводы '+$('cg').textContent+' г.';
-    }
-    message+='\nПодскажи, когда можно обсудить мой рацион?';
-    for(const a of document.querySelectorAll('.lead')){
-      if(valid&&!a.hidden&&(a.id!=='quick-lead'||showResult))a.href='https://t.me/rshipilov?text='+encodeURIComponent(message);
-      else a.removeAttribute('href');
-    }
-  }
-  $('share').addEventListener('change',refreshLead);
-  document.querySelector('.dock a[href="#home"]').addEventListener('click',()=>{
-    if(!exampleFields.size){showResult=true;refreshLead()}
-  });
-  const botUrl=cta.href;
+const dialog=$('result'),lead=$('quick-lead'),jump=document.querySelector('.jump');
+let problem='',attempted=false;
+function refreshLead(){
+  lead.removeAttribute('href');
+  if(problem||!dialog.open)return;
+  const paragraphs=['Роман, привет!', 'Хочу записаться на бесплатную консультацию по питанию.'];
+  if($('share').checked)paragraphs.push('Мой расчёт на день\n'+$('kcal').textContent+' ккал\nБелки '+$('pg').textContent+' г\nЖиры '+$('fg').textContent+' г\nУглеводы '+$('cg').textContent+' г');
+  paragraphs.push('Подскажи, когда можно обсудить мой рацион?');
+  lead.href='https://t.me/rshipilov?text='+encodeURIComponent(paragraphs.join('\n\n'));
+}
+$('share').addEventListener('change',refreshLead);
+function status(msg){
+ problem=msg||'';
+ showError('form-error',attempted?problem:'');
+ $('body-result').hidden=$('composition').hidden;
+}
+
   function showError(id,msg){
     $(id).hidden=!msg;
     $(id).textContent=msg||'';
-  }
-  function status(msg){
-    $('result').classList.toggle('invalid',!!msg);
-    showError('form-error',msg);
-    $('bot-hint').hidden=!!msg;
-    $('contact-hint').hidden=!!msg;
-    showError('answer-error',msg);
-    $('sample').hidden=!!msg||!exampleFields.size;
-    if(msg){
-      showError('coach-error',msg);
-      cta.removeAttribute('href');
-      cta.setAttribute('aria-disabled','true');
-      cta.textContent='Сначала исправь данные выше';
-    }else{
-      showError('coach-error','');
-      cta.href=botUrl;
-      cta.removeAttribute('aria-disabled');
-      cta.textContent='Сначала ответить боту';
-    }
   }
   function updateWeek() {
     if ($('split').hidden) return;
@@ -420,7 +412,7 @@ addEventListener('hashchange',markSection);
   const fmt=x=>String(Math.round(x*10)/10).replace('.',',');
   function dash(msg,field){
     status(msg);
-    if(field)$(field).setAttribute('aria-invalid','true');
+    if(field&&attempted)$(field).setAttribute('aria-invalid','true');
     refreshLead();
     $('target-label').textContent='Проверь данные';
     $('distribution').textContent='';
@@ -466,7 +458,7 @@ addEventListener('hashchange',markSection);
     if(cut && bmi<18.5-1e-10)return dash('При таком соотношении веса и роста дефицит не рассчитываем. Проверь данные или выбери «Держать вес».');
     const obese=bmi>=30-1e-10;
     $('goalwrap').hidden=!obese;
-    $('bmiline').textContent='Твой ИМТ '+bmi.toFixed(1).replace('.',',')+'.';
+    $('bmiline').textContent='Расчёт белка.';
     if(obese && $('goalw').value.trim()){
       const minGoal=Math.max(40,Math.ceil(18.5*h*h/1000-1e-9)/10);
       if(!(gw>=minGoal&&gw<w)){
@@ -511,12 +503,9 @@ addEventListener('hashchange',markSection);
     $('why').innerHTML=
       '<li>Расход в покое по формуле '+(useHaaf?'Тен Хаафа':'Миффлина и Сан Жеора')+'. Коэффициент активности '+String(pal).replace('.',',')+'.</li>'+
       (cut ? '<li>Цель на '+DEF+' ккал ниже расчётного поддержания.</li>' : '')+
-      '<li>Белок '+k.toFixed(1).replace('.',',')+' г на кг '+baseNote+'. Жиры составляют около 25% калорий. Остаток приходится на углеводы. Граммы округлены.</li>';
+      '<li>Белок '+k.toFixed(1).replace('.',',')+' г на кг '+baseNote+'.</li><li>Жиры составляют около 25% калорий.</li><li>Остаток приходится на углеводы. Граммы округлены.</li>';
   }
   $('f').addEventListener('input',e=>{
-    exampleFields.delete(e.target.id);
-    if(!exampleFields.size && window.scrollY<50)showResult=true;
-    if(exampleFields.size<3)$('sample').textContent='Проверь оставшиеся данные примера ('+[...exampleFields].map(x=>({age:'возраст',h:'рост',w:'вес'})[x]).join(', ')+').';
     const t=e.target;
     if(t.name==='pal'&&t.value==='1.4')setVal('tr','0');
     if(t.name==='pal'&&t.value==='1.55'&&val('tr')==='0')setVal('tr','1');
@@ -524,16 +513,39 @@ addEventListener('hashchange',markSection);
     if(t.name==='tr'&&t.value!=='0'&&val('pal')==='1.4')setVal('pal','1.55');
     calc()});
   $('f').addEventListener('submit',e=>e.preventDefault());
-  document.querySelector('.jump').addEventListener('click',e=>{
-    if($('form-error').hidden){
-      showResult=true;
-      refreshLead();
-    }else{
-      const bad=document.querySelector('#f input[aria-invalid=true]:not(#body-fat)');
-      if(bad){e.preventDefault();bad.focus();bad.scrollIntoView({block:'center'})}
+  jump.addEventListener('click',()=>{
+    attempted=true;
+    calc();
+    if(!$('fat-error').hidden&&!problem)showError('form-error',$('fat-error').textContent);
+    if(problem||!$('fat-error').hidden){
+      const bad=document.querySelector('#f input[aria-invalid=true]');
+      if(bad){bad.focus();bad.scrollIntoView({block:'center'})}
+      else $('form-error').scrollIntoView({block:'center'});
+      return;
     }
+    $('share').checked=false;
+    dialog.querySelectorAll('details').forEach(x=>x.open=false);
+    dialog.showModal();
+    $('target-label').focus({preventScroll:true});
+    dialog.scrollTop=0;
+    document.documentElement.classList.add('modal');
+    refreshLead();
+  });
+  $('close').onclick=()=>dialog.close();
+  dialog.addEventListener('click',e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    if(dialog.open)return;
+    document.documentElement.classList.remove('modal');
+    $('share').checked=false;
+    lead.removeAttribute('href');
+    jump.focus({preventScroll:true});
   });
   addEventListener('pageshow',()=>{calc();compareSteps();markSection()});
+
   calc();
 })();
 </script>
