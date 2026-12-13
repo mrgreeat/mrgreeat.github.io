@@ -425,7 +425,7 @@ function refreshLead(){
   const paragraphs=['Роман, привет!', 'Я из калькулятора NOVA. Хочу бесплатно разобрать свой рацион за один день.'];
   if($('share').checked)paragraphs.push('Мой расчёт на день\n'+$('kcal').textContent+' ккал\nБелки '+$('pg').textContent+' г\nЖиры '+$('fg').textContent+' г\nУглеводы '+$('cg').textContent+' г');
   paragraphs.push('Когда тебе удобно обсудить питание?');
-  if(visit)paragraphs.push('Код заявки '+visit);
+
   lead.href='https://t.me/rshipilov?text='+encodeURIComponent(paragraphs.join('\n\n'));
 }
 $('share').addEventListener('change',refreshLead);
