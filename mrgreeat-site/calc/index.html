@@ -3,6 +3,8 @@
 #nova-plan summary{font-weight:700;cursor:pointer}
 #nova-plan label{display:block;font-weight:600;margin:12px 0 4px}
 #nova-plan output{color:#ffac80;margin-left:4px}
+#nova-plan #plan-start{display:block;min-width:0;max-width:100%;margin-inline:0;-webkit-appearance:none;appearance:none}
+#plan-start::-webkit-date-and-time-value{text-align:left}
 #nova-plan input[type=number],#nova-plan input[type=date],#nova-plan select{box-sizing:border-box;width:100%;border:1px solid #dbdad4;background:#fffef9;color:#252522;border-radius:10px;padding:8px;font:inherit}
 #nova-plan [type=range]{width:100%;accent-color:#ff884f;margin:6px 0}
 .plan-presets{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
@@ -491,6 +493,7 @@ body #tempo-forecast[hidden]{display:none}
       <p class="estimate-note" id="estimate-note" hidden>Это стартовая оценка. Сверь её со средним весом за несколько недель.</p>
       <ul class="why" id="why"></ul>
 <ul class="why" id="plan-method" hidden>
+<li><b>Средний вес не снизился за первые две недели?</b> Сравни средний вес за первую и вторую недели и проверь, получалось ли держать план по питанию и шагам. Если план соблюдался и средний вес стоит, можно обсудить снижение калорийности до 10%. Если калькулятор уже ограничил дефицит, сначала пересчитай план или обсуди его со специалистом.</li>
 <li>Выбранный процент задаёт стартовый темп. Если требуемый дефицит слишком велик или калорий получается слишком мало, уменьшаем дефицит и пересчитываем срок.</li>
 <li>Для оценки дефицита используем 7 700 ккал на кг изменения веса. Дополнительные шаги увеличивают расчётный расход. Для них используем оценку 5 ккал на кг веса за 10 000 шагов с верхней границей модели активности.</li>
 </ul>
