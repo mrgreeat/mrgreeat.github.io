@@ -754,7 +754,7 @@ function status(msg){
     const extra = Math.min(stepsEstimate, walkingHeadroom);
     const deficitLimit = Math.max(0, Math.min(MAX_DAILY_DEFICIT,
       Math.floor(maintenance * MAX_DEFICIT_FRACTION), maintenance - MIN_PLAN_INTAKE));
-    const requestedDeficit = rate => Math.round(w * rate / 100 * kcalPerKg / 7);
+    const requestedDeficit = rate => Math.round(w * rate / 100 * kcalPerKg / 7 + 1e-9);
     const deficitFor = rate => {
       const originalIntake = maintenance - Math.min(requestedDeficit(rate), deficitLimit);
       const adjustedIntake = Math.round(originalIntake * START_INTAKE_FACTOR);
