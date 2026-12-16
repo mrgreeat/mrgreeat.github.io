@@ -618,6 +618,7 @@ addEventListener('scroll',markSection,{passive:true});
   }
   const setVal=(name,v)=>{const el=document.querySelector('input[name="'+name+'"][value="'+v+'"]');if(el)el.checked=true};
   const MIN_PLAN_INTAKE = 1250;
+  const START_INTAKE_FACTOR = 0.93;
   const MAX_DAILY_DEFICIT = 990;
   const MAX_DEFICIT_FRACTION = 0.25;
   const ACTIVITY_MODEL_MAX = 2.5;
@@ -754,7 +755,11 @@ function status(msg){
     const deficitLimit = Math.max(0, Math.min(MAX_DAILY_DEFICIT,
       Math.floor(maintenance * MAX_DEFICIT_FRACTION), maintenance - MIN_PLAN_INTAKE));
     const requestedDeficit = rate => Math.round(w * rate / 100 * kcalPerKg / 7);
-    const deficitFor = rate => Math.min(requestedDeficit(rate), deficitLimit);
+    const deficitFor = rate => {
+      const originalIntake = maintenance - Math.min(requestedDeficit(rate), deficitLimit);
+      const adjustedIntake = Math.round(originalIntake * START_INTAKE_FACTOR);
+      return Math.min(maintenance - adjustedIntake, deficitLimit);
+    };
     const deficit = deficitFor(mode);
     const baseCalories = maintenance - deficit;
     const withSteps = baseCalories + extra;
@@ -771,7 +776,7 @@ function status(msg){
     const estimateNotes = [];
     if (stepsEstimate > extra) estimateNotes.push('Добавку от шагов ограничили верхней границей модели активности.');
     if (maintenance + extra >= 4000 || bmi >= 40) {
-      estimateNotes.push('Расход по формуле может заметно отличаться от твоего. Сверь стартовую оценку со средним весом за несколько недель.');
+      estimateNotes.push('Твой фактический расход может отличаться от оценки. Сверь стартовую оценку со средним весом за несколько недель.');
     }
     const estimateNote = $('plan-estimate-note');
     estimateNote.hidden = !estimateNotes.length || !selectedObstacles().length;
@@ -887,7 +892,7 @@ function status(msg){
     const compare = !$('composition').hidden && method !== 'visual';
     $('alternative').hidden = !compare;
     $('method-note').textContent = compare
-      ? 'Для сравнения в результате появится вторая оценка расхода в покое по формуле Кэтча и Макардла. Она зависит от точности замера.'
+      ? 'Для сравнения в результате появится вторая оценка расхода в покое с учётом безжировой массы. Она зависит от точности замера.'
       : 'При оценке на глаз используем процент только для иллюстрации состава тела.';
     if (compare) {
       const lean = num('w') * (1 - num('body-fat') / 100);
@@ -928,7 +933,7 @@ function status(msg){
       'расчётного веса при ИМТ 25 (' + fmt(base) + ' кг)') : 'текущего веса';
     const protein = Math.round(k * base + 1e-9);
     planProfile = {w,minGoal,maintenance,rmr,bmi,protein};
-    const scenario = cut ? updatePlan() : {extra: 0, deficit: 0, calories: maintenance};
+    const scenario = cut ? updatePlan() : {extra: 0, deficit: 0, calories: Math.min(maintenance, Math.max(MIN_PLAN_INTAKE, Math.round(maintenance * START_INTAKE_FACTOR)))};
     $('plan-comparison-block').hidden = !cut;
     $('plan-method').hidden = !cut;
     result.hidden = !resultRequested || !selectedObstacles().length;
@@ -971,7 +976,7 @@ function status(msg){
     refreshLead();
     $('bp').style.width=(p*4/tot*100)+'%';$('bf').style.width=(f*9/tot*100)+'%';$('bc').style.width=(c*4/tot*100)+'%';
     $('why').innerHTML=
-      '<li>Расход в покое по формуле '+(useHaaf?'Тен Хаафа':'Миффлина и Сан Жеора')+'. Коэффициент активности '+String(pal).replace('.',',')+'.</li>'+
+      (cut ? '<li>Стартовую калорийность уменьшаем на 7% в пределах допустимого дефицита. Калории за дополнительные шаги прибавляем после этой поправки.</li>' : '<li>Стартовый ориентир для поддержания снижен на 7%, с учётом нижней границы калькулятора.</li>')+
       (cut ? '<li>Цель на '+scenario.deficit+' ккал ниже расчётного поддержания.</li>' : '')+
       '<li>Белок '+k.toFixed(1).replace('.',',')+' г на кг '+baseNote+'.</li><li>Жиры составляют около 25% калорий.</li><li>Остаток приходится на углеводы. Граммы округлены.</li>';
   }
